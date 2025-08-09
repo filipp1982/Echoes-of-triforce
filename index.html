@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Echoes of the Triforce</title>
+<style>html,body{margin:0;height:100%;background:#0b0f1a;color:#fff;font-family:system-ui;display:flex;align-items:center;justify-content:center;text-align:center}</style>
+</head><body>
+<div>
+  <h1>Echoes of the Triforce</h1>
+  <p>Bereit! Öffne diese Datei in Safari.<br>Die Vollversion lädt in Kürze hier im Chat.</p>
+</div>
+
+<script>
+(function(){
+  function go(cont){
+    try{
+      if(typeof initAudio==='function'){ initAudio(); }
+      var AC=(window.AC|| (window.AudioContext? new AudioContext(): (window.webkitAudioContext? new webkitAudioContext(): null)));
+      if(AC && AC.state==='suspended' && AC.resume){ AC.resume(); }
+    }catch(e){}
+    var ov=document.getElementById('overlay'); if(ov) ov.style.display='none';
+    if(cont){
+      try{
+        var raw=localStorage.getItem("eot_save_slot_1")||localStorage.getItem("eot_save_slot_2")||localStorage.getItem("eot_save_slot_3");
+        if(raw && typeof applyData==='function'){ applyData(JSON.parse(raw)); }
+      }catch(e){}
+    }
+  }
+  function bind(){
+    var s=document.getElementById('startBtn'), c=document.getElementById('continueBtn');
+    if(s){ s.onclick=function(e){ e&&e.preventDefault(); go(false); }; s.addEventListener('touchend',function(e){ e.preventDefault(); go(false); }, {passive:false}); }
+    if(c){ c.onclick=function(e){ e&&e.preventDefault(); go(true); }; c.addEventListener('touchend',function(e){ e.preventDefault(); go(true); }, {passive:false}); }
+    document.addEventListener('touchend', function(){ if(document.getElementById('overlay') && document.getElementById('overlay').style.display!=='none'){ go(false); } }, {passive:false});
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', bind); } else { bind(); }
+})();
+</script>
+
+</body></html>
